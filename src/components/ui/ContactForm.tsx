@@ -37,7 +37,7 @@ export default function ContactForm() {
         setStatus('error')
         setErrorMessage(result.error || 'Failed to send message.')
       }
-    } catch (error) {
+    } catch {
       setStatus('error')
       setErrorMessage('A network error occurred. Please try again.')
     }

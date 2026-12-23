@@ -18,7 +18,7 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
     })
 
     // Expose lenis globally so anchor links (#section) scroll smoothly too
-    ;(window as any).__lenis = lenis
+    ;(window as Window & { __lenis?: Lenis }).__lenis = lenis
 
     // Handle anchor clicks for smooth in-page navigation
     function handleAnchorClick(e: MouseEvent) {
@@ -51,7 +51,7 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
       lenis.destroy()
       cancelAnimationFrame(rafId)
       document.removeEventListener('click', handleAnchorClick)
-      delete (window as any).__lenis
+      delete (window as Window & { __lenis?: Lenis }).__lenis
     }
   }, [])
 

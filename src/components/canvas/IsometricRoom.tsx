@@ -1,7 +1,7 @@
 'use client'
 
 import { useRef } from 'react'
-import { PerspectiveCamera, useScroll, Float } from '@react-three/drei'
+import { useScroll, Float } from '@react-three/drei'
 import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
 
