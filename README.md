@@ -1,31 +1,21 @@
-# Om Prakash Kumar — Portfolio
+# Om Prakash Kumar — US Accounting Portfolio
 
-Professional portfolio of **Om Prakash Kumar**, Python Developer & Process Associate. Specialist in automation, data pipelines, and high-performance web engineering.
+Professional portfolio of **Om Prakash Kumar**, **US Accounting Professional | Accounts Payable (AP) | Accounts Receivable (AR) | BILL.com | Billing Operations**.
 
 Live at: **[ommee.in](https://ommee.in)**
 
-## 🛠️ Tech Stack
+## Core Focus
 
-- **Core:** Python (Pandas, NumPy, Automation)
-- **Frontend:** Next.js 15, TypeScript, Tailwind CSS, Framer Motion
-- **Creative:** Three.js / @react-three/fiber
-- **Operations:** Bill.com, RetailBackbone, Microsoft Excel
-- **Background:** Technical Writing @ GeeksforGeeks
+- **Experience:** Process Associate – US Accounting Operations at SunTec Web Services (~2 years)
+- **Operations:** US Accounts Payable (AP), US Accounts Receivable (AR), Billing & Invoicing Workflows, Reconciliation Support
+- **Software:** BILL.com, RetailBackbone, QuickBooks Online (Learning), Microsoft Excel, Xero / Sage / NetSuite / Dext (Familiarization)
+- **Portfolio Demonstrations:** Interactive AP/AR workflows, Bank/Vendor/Customer Reconciliations, Payroll, Month-End Closing, MIS Reporting, and QuickBooks Practice Company
 
-## 🚀 Key Features
+## Structure
 
-- **Cinematic UI:** Awwwards-level aesthetic with custom cursors, holographic effects, and glassmorphism.
-- **Smooth UX:** Lenis inertia scrolling with scroll-progress tracking and active section indicators.
-- **Performance:** Optimized for speed and responsiveness across all devices (Mobile/Desktop).
-- **SEO Optimized:** Full OpenGraph, Twitter cards, and JSON-LD structured data for professional indexing.
-
-## 📁 Structure
-
-- `/src/components/sections`: All core portfolio sections (Hero, About, Projects, etc.)
-- `/src/components/canvas`: 3D R3F components and models
-- `/src/components/ui`: Reusable high-level UI components (Navbar, SmoothScroll)
-- `/src/app/globals.css`: Fluid typography and design system tokens
+- `/src/components/sections`: Hero, About, Experience, Accounting Skills, Software, Accounting Projects, Certifications, Footer
+- `/src/components/ui`: Navbar, ResumeModal, ContactForm, SmoothScroll, CustomCursor
+- `/src/app/globals.css`: Typography and design system tokens
 
 ---
 © 2026 Om Prakash Kumar
-

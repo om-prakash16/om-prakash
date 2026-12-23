@@ -1,7 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { Zap, Database, Globe } from 'lucide-react'
+import { FileCheck2, Receipt, Scale } from 'lucide-react'
 import { type LucideIcon } from 'lucide-react'
 
 interface ExpertiseCard {
@@ -13,23 +13,37 @@ interface ExpertiseCard {
 
 const CARDS: ExpertiseCard[] = [
   {
-    icon: Zap,
+    icon: FileCheck2,
     color: '#00e5ff',
-    title: 'Automation',
-    desc: 'Building scripts and workflows that eliminate manual work, reduce errors, and run reliably at scale.',
+    title: 'Accounts Payable (AP)',
+    desc: 'Invoice processing, verification, vendor account management, payment-related workflows, and duplicate invoice checks with BILL.com.',
   },
   {
-    icon: Database,
+    icon: Receipt,
     color: '#8b5cf6',
-    title: 'Data Engineering',
-    desc: 'Designing data pipelines, cleaning datasets, and transforming raw data into actionable insights with Pandas & NumPy.',
+    title: 'Accounts Receivable (AR)',
+    desc: 'Billing and invoicing workflows, customer account management, transaction verification, and payment posting support.',
   },
   {
-    icon: Globe,
-    color: '#3b82f6',
-    title: 'Web & UI/UX',
-    desc: 'Creating high-performance frontend interfaces with React & Next.js — precision-engineered with modern motion design.',
+    icon: Scale,
+    color: '#10b981',
+    title: 'Reconciliation & Compliance',
+    desc: 'Supporting vendor, customer, and bank reconciliations while maintaining financial record accuracy and process compliance.',
   },
+]
+
+const TARGET_ROLES = [
+  'US Accounts Payable Specialist',
+  'US Accounts Receivable Specialist',
+  'US Accountant',
+  'Accounting Associate',
+  'AP Analyst',
+  'AR Analyst',
+  'Billing Specialist',
+  'Bookkeeper',
+  'O2C Associate',
+  'P2P Associate',
+  'Finance Operations Associate',
 ]
 
 const sectionVariants = {
@@ -44,7 +58,7 @@ const fadeUp = {
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.9, ease: [0.16, 1, 0.3, 1] },
+    transition: { duration: 0.9, ease: [0.16, 1, 0.3, 1] as const },
   },
 }
 
@@ -54,10 +68,8 @@ export default function About() {
       id="about"
       className="relative w-full min-h-screen bg-[#060611] overflow-hidden"
     >
-      {/* Dot pattern overlay */}
       <div className="dot-pattern absolute inset-0 pointer-events-none" />
 
-      {/* Subtle radial glow */}
       <div
         className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none"
         style={{
@@ -70,14 +82,14 @@ export default function About() {
 
       <div className="relative z-10 w-full max-w-[1400px] mx-auto px-6 md:px-12 lg:px-20 py-24 lg:py-32">
         {/* Two-column header */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 mb-20 lg:mb-28 items-end">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 mb-20 lg:mb-24 items-end">
           <motion.div
             initial="hidden"
             whileInView="visible"
             viewport={{ once: false, amount: 0.3 }}
             variants={fadeUp}
           >
-            <span className="label text-[#00e5ff] block mb-5">About me</span>
+            <span className="label text-[#00e5ff] block mb-5">Professional Profile</span>
             <h2 className="heading-xl leading-none">
               <span
                 className="bg-clip-text text-transparent"
@@ -102,35 +114,17 @@ export default function About() {
           >
             <motion.p
               variants={fadeUp}
-              className="text-2xl font-bold leading-snug text-white tracking-tight"
+              className="text-xl md:text-2xl font-bold leading-snug text-white tracking-tight"
             >
-              I am a{' '}
-              <span className="text-[#8b5cf6]">Python Backend Developer</span>{' '}
-              and <span className="text-[#00e5ff]">Frontend UI/UX Designer</span>{' '}
-              focused on building scalable APIs, AI-powered systems, and premium interfaces.
+              US Accounting and Finance Operations professional with{' '}
+              <span className="text-[#00e5ff]">approximately 2 years of experience</span>{' '}
+              at <span className="text-[#8b5cf6]">SunTec Web Services</span>.
             </motion.p>
             <motion.p
               variants={fadeUp}
               className="body-lg text-gray-400 max-w-xl"
             >
-              My work combines Python, FastAPI, and robust data processing on the backend, with React, Next.js, and high-end motion design on the frontend. I transform complex workflows into beautiful, efficient software solutions.
-            </motion.p>
-            <motion.p
-              variants={fadeUp}
-              className="body-lg text-gray-400 max-w-xl"
-            >
-              Currently working as a Process Associate at SunTec, where I handle
-              structured datasets and optimize workflows. Alongside this, I
-              build AI and SaaS-based projects including SkillProof AI — a
-              platform that evaluates technical skills using intelligent project
-              analysis.
-            </motion.p>
-            <motion.p
-              variants={fadeUp}
-              className="body-lg text-gray-400 max-w-xl mt-4"
-            >
-              I also contribute technical content on GeeksforGeeks, simplifying
-              Python, automation, and software engineering concepts.
+              US Accounting and Finance Operations professional with approximately 2 years of experience in US accounting workflows at SunTec Web Services. Hands-on exposure to Accounts Payable, Accounts Receivable, billing, invoice processing, payment-related workflows, and accounting operations using BILL.com and RetailBackbone. Focused on financial accuracy, reconciliation, process compliance, and efficient accounting operations.
             </motion.p>
           </motion.div>
         </div>
@@ -141,7 +135,7 @@ export default function About() {
           whileInView="visible"
           viewport={{ once: false, amount: 0.2 }}
           variants={sectionVariants}
-          className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8"
+          className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 mb-16"
         >
           {CARDS.map((card, i) => {
             const Icon = card.icon
@@ -162,7 +156,6 @@ export default function About() {
                 }}
                 className="group relative rounded-[28px] p-[1px] card-lift"
               >
-                {/* Hover gradient border glow */}
                 <div
                   className="absolute inset-0 rounded-[28px] opacity-0 group-hover:opacity-100 transition-opacity duration-500"
                   style={{
@@ -170,7 +163,6 @@ export default function About() {
                   }}
                 />
 
-                {/* Card inner */}
                 <div
                   className="relative rounded-[28px] p-10 h-full backdrop-blur-xl overflow-hidden"
                   style={{
@@ -178,13 +170,11 @@ export default function About() {
                     border: '1px solid rgba(255, 255, 255, 0.06)',
                   }}
                 >
-                  {/* Colored top accent line */}
                   <div
                     className="absolute top-0 left-8 right-8 h-[2px] rounded-full"
                     style={{ backgroundColor: card.color }}
                   />
 
-                  {/* Icon container */}
                   <div
                     className="w-14 h-14 rounded-2xl flex items-center justify-center mb-8"
                     style={{ backgroundColor: `${card.color}1A` }}
@@ -204,6 +194,29 @@ export default function About() {
               </motion.div>
             )
           })}
+        </motion.div>
+
+        {/* Target Roles for Recruiters */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: false, amount: 0.2 }}
+          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          className="rounded-3xl border border-white/[0.06] bg-white/[0.02] p-6 md:p-8"
+        >
+          <span className="label text-[#00e5ff] block mb-4">
+            Target Roles &amp; Career Focus
+          </span>
+          <div className="flex flex-wrap gap-2.5">
+            {TARGET_ROLES.map((role) => (
+              <span
+                key={role}
+                className="px-3.5 py-1.5 rounded-full text-xs font-semibold border border-white/[0.08] bg-white/[0.03] text-gray-300"
+              >
+                {role}
+              </span>
+            ))}
+          </div>
         </motion.div>
       </div>
     </section>

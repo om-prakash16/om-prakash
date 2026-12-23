@@ -4,18 +4,30 @@ import { motion, useScroll, useSpring } from 'framer-motion'
 import { useState, useEffect } from 'react'
 
 const NAV_LINKS = [
+  { name: 'Home', href: '#home' },
   { name: 'About', href: '#about' },
   { name: 'Experience', href: '#experience' },
-  { name: 'Skills', href: '#skills' },
-  { name: 'Work', href: '#work' },
+  { name: 'Accounting Skills', href: '#skills' },
+  { name: 'Software', href: '#software' },
+  { name: 'Projects', href: '#projects' },
+  { name: 'Certifications', href: '#certifications' },
   { name: 'Contact', href: '#contact' },
 ]
 
-const SECTION_IDS = ['about', 'experience', 'skills', 'work', 'contact']
+const SECTION_IDS = [
+  'home',
+  'about',
+  'experience',
+  'skills',
+  'software',
+  'projects',
+  'certifications',
+  'contact',
+]
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false)
-  const [activeSection, setActiveSection] = useState<string>('')
+  const [activeSection, setActiveSection] = useState<string>('home')
   const [mobileOpen, setMobileOpen] = useState(false)
   const { scrollYProgress } = useScroll()
 
@@ -52,19 +64,22 @@ export default function Navbar() {
   }, [])
 
   useEffect(() => {
-    const handler = () => { if (window.innerWidth >= 768) setMobileOpen(false) }
+    const handler = () => {
+      if (window.innerWidth >= 1024) setMobileOpen(false)
+    }
     window.addEventListener('resize', handler)
     return () => window.removeEventListener('resize', handler)
   }, [])
 
-  // Lock body scroll when mobile menu is open
   useEffect(() => {
     if (mobileOpen) {
       document.body.style.overflow = 'hidden'
     } else {
       document.body.style.overflow = ''
     }
-    return () => { document.body.style.overflow = '' }
+    return () => {
+      document.body.style.overflow = ''
+    }
   }, [mobileOpen])
 
   return (
@@ -84,14 +99,15 @@ export default function Navbar() {
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
         className={`fixed top-0 left-0 right-0 z-50 flex items-center justify-between
-          px-6 md:px-12 lg:px-16 transition-all duration-500
-          ${isScrolled
-            ? 'py-3 bg-[#060611]/80 backdrop-blur-2xl border-b border-white/[0.04] shadow-[0_4px_30px_rgba(0,0,0,0.5)]'
-            : 'py-5 bg-transparent'
+          px-6 md:px-10 lg:px-14 transition-all duration-500
+          ${
+            isScrolled
+              ? 'py-3 bg-[#060611]/85 backdrop-blur-2xl border-b border-white/[0.04] shadow-[0_4px_30px_rgba(0,0,0,0.5)]'
+              : 'py-5 bg-transparent'
           }`}
       >
         {/* Logo */}
-        <a href="#" className="flex items-center gap-3 group">
+        <a href="#home" className="flex items-center gap-3 group shrink-0">
           <div className="relative flex h-8 w-8 items-center justify-center">
             <div className="absolute inset-0 rounded-full bg-[#00e5ff]/15 blur-sm group-hover:bg-[#00e5ff]/30 transition-all duration-300" />
             <div className="h-2.5 w-2.5 rounded-full bg-[#00e5ff] shadow-[0_0_10px_rgba(0,229,255,0.5)]" />
@@ -100,24 +116,25 @@ export default function Navbar() {
             <span className="font-black text-sm tracking-[0.15em] text-white">
               OM <span className="text-[#00e5ff]">PRAKASH</span>
             </span>
-            <span className="text-[0.5rem] font-bold tracking-[0.2em] text-gray-600 uppercase hidden lg:block mt-0.5">
-              Python · Automation · Web
+            <span className="text-[0.5rem] font-bold tracking-[0.2em] text-gray-500 uppercase hidden xl:block mt-0.5">
+              US Accounting · AP/AR · Billing
             </span>
           </div>
         </a>
 
         {/* Desktop Nav */}
-        <div className="hidden md:flex items-center gap-1">
+        <div className="hidden lg:flex items-center gap-0.5">
           {NAV_LINKS.map((link) => {
             const isActive = activeSection === link.href.slice(1)
             return (
               <a
                 key={link.name}
                 href={link.href}
-                className={`relative px-4 py-2 rounded-full text-[11px] font-bold uppercase tracking-[0.25em] transition-all duration-300
-                  ${isActive
-                    ? 'text-[#00e5ff] bg-[#00e5ff]/[0.06]'
-                    : 'text-gray-500 hover:text-gray-300 hover:bg-white/[0.03]'
+                className={`relative px-3 py-2 rounded-full text-[10px] font-bold uppercase tracking-[0.18em] transition-all duration-300 whitespace-nowrap
+                  ${
+                    isActive
+                      ? 'text-[#00e5ff] bg-[#00e5ff]/[0.06]'
+                      : 'text-gray-400 hover:text-gray-200 hover:bg-white/[0.03]'
                   }`}
               >
                 {link.name}
@@ -133,18 +150,18 @@ export default function Navbar() {
           })}
         </div>
 
-        {/* Hire Me CTA */}
-        <div className="flex items-center gap-3">
+        {/* Contact CTA */}
+        <div className="flex items-center gap-3 shrink-0">
           <a
             href="mailto:prakash.om.global@gmail.com"
-            className="hidden sm:inline-flex items-center gap-2 px-5 py-2 rounded-full text-[10px] font-black uppercase tracking-[0.25em] transition-all duration-300 border border-[#00e5ff]/30 bg-[#00e5ff]/[0.06] text-[#00e5ff] hover:bg-[#00e5ff] hover:text-[#060611] hover:shadow-[0_0_20px_rgba(0,229,255,0.2)]"
+            className="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full text-[10px] font-black uppercase tracking-[0.2em] transition-all duration-300 border border-[#00e5ff]/30 bg-[#00e5ff]/[0.06] text-[#00e5ff] hover:bg-[#00e5ff] hover:text-[#060611] hover:shadow-[0_0_20px_rgba(0,229,255,0.2)]"
           >
             Hire Me
           </a>
 
           {/* Mobile hamburger */}
           <button
-            className="md:hidden flex flex-col gap-1.5 p-2 relative z-[60]"
+            className="lg:hidden flex flex-col gap-1.5 p-2 relative z-[60]"
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label="Menu"
           >
@@ -172,7 +189,7 @@ export default function Navbar() {
           backdropFilter: mobileOpen ? 'blur(24px)' : 'blur(0px)',
         }}
         transition={{ duration: 0.4 }}
-        className={`fixed inset-0 z-40 bg-[#060611]/95 flex flex-col items-center justify-center gap-8 md:hidden
+        className={`fixed inset-0 z-40 bg-[#060611]/95 flex flex-col items-center justify-center gap-6 lg:hidden
           ${mobileOpen ? 'pointer-events-auto' : 'pointer-events-none'}`}
       >
         {NAV_LINKS.map((link, i) => (
@@ -185,8 +202,8 @@ export default function Navbar() {
               opacity: mobileOpen ? 1 : 0,
               y: mobileOpen ? 0 : 20,
             }}
-            transition={{ duration: 0.3, delay: mobileOpen ? i * 0.08 : 0 }}
-            className="text-2xl font-black uppercase tracking-[0.2em] text-gray-300 hover:text-[#00e5ff] transition-colors"
+            transition={{ duration: 0.3, delay: mobileOpen ? i * 0.05 : 0 }}
+            className="text-xl font-black uppercase tracking-[0.2em] text-gray-300 hover:text-[#00e5ff] transition-colors"
           >
             {link.name}
           </motion.a>
@@ -198,7 +215,7 @@ export default function Navbar() {
             opacity: mobileOpen ? 1 : 0,
             y: mobileOpen ? 0 : 20,
           }}
-          transition={{ duration: 0.3, delay: mobileOpen ? 0.5 : 0 }}
+          transition={{ duration: 0.3, delay: mobileOpen ? 0.4 : 0 }}
           className="mt-4 inline-flex items-center justify-center px-8 py-3.5 rounded-full text-sm font-black uppercase tracking-[0.2em] transition-all duration-300"
           style={{ background: 'linear-gradient(135deg, #00e5ff, #8b5cf6)' }}
         >

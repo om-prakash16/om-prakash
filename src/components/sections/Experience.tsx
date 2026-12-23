@@ -1,36 +1,38 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { Briefcase, PenTool } from 'lucide-react'
+import { Briefcase, CheckCircle2 } from 'lucide-react'
 
 const EXPERIENCES = [
   {
-    year: 'Mar 2025 — Present',
-    role: 'Process Associate',
-    company: 'Suntec India',
-    tags: ['Data Processing', 'SaaS', 'Automation', 'Structured Logic'],
-    desc: 'Work with structured billing datasets using SaaS tools like Bill.com and RetailBackbone. Ensure data accuracy and consistency. Automate repetitive workflows using structured logic and improve efficiency in data handling processes.',
+    duration: 'Approximately 2 Years',
+    role: 'Process Associate – US Accounting Operations',
+    company: 'SunTec Web Services',
+    tags: [
+      'US Accounts Payable',
+      'US Accounts Receivable',
+      'BILL.com',
+      'RetailBackbone',
+      'Billing & Invoicing',
+      'Reconciliation Support',
+    ],
+    responsibilities: [
+      'US Accounts Payable (AP) operations and vendor invoice handling',
+      'US Accounts Receivable (AR) operations and customer billing support',
+      'Invoice processing, invoice verification, and transaction verification',
+      'Billing and invoicing workflows across structured accounting processes',
+      'Hands-on operations in BILL.com and RetailBackbone',
+      'Vendor and customer account management',
+      'Payment-related operations and status tracking',
+      'Reconciliation support and maintaining financial record accuracy',
+    ],
     color: '#00e5ff',
     status: 'active',
   },
-  {
-    year: 'Apr 2024 — Feb 2025',
-    role: 'Technical Writer',
-    company: 'GeeksforGeeks',
-    tags: ['Python', 'Automation', 'Technical Writing', 'Programming'],
-    desc: 'Published articles on Python, automation, and programming concepts. Created structured coding examples and simplified complex technical topics.',
-    color: '#8b5cf6',
-    status: 'past',
-  },
 ]
 
-const ROLE_ICONS: Record<string, React.ElementType> = {
-  'Process Associate': Briefcase,
-  'Technical Writer': PenTool,
-}
-
 const cardVariants = {
-  hidden: { opacity: 0, x: -60, filter: 'blur(8px)' },
+  hidden: { opacity: 0, x: -40, filter: 'blur(8px)' },
   visible: (i: number) => ({
     opacity: 1,
     x: 0,
@@ -38,7 +40,7 @@ const cardVariants = {
     transition: {
       duration: 0.9,
       delay: i * 0.2,
-      ease: [0.16, 1, 0.3, 1],
+      ease: [0.16, 1, 0.3, 1] as const,
     },
   }),
 }
@@ -51,7 +53,7 @@ const dotVariants = {
     transition: {
       duration: 0.5,
       delay: i * 0.2 + 0.1,
-      ease: [0.34, 1.56, 0.64, 1],
+      ease: [0.34, 1.56, 0.64, 1] as const,
     },
   }),
 }
@@ -62,7 +64,7 @@ const lineVariants = {
     scaleY: 1,
     transition: {
       duration: 1.2,
-      ease: [0.16, 1, 0.3, 1],
+      ease: [0.16, 1, 0.3, 1] as const,
     },
   },
 }
@@ -71,9 +73,8 @@ export default function Experience() {
   return (
     <section
       id="experience"
-      className="w-full min-h-screen bg-[#060611] relative overflow-hidden"
+      className="w-full bg-[#060611] relative overflow-hidden"
     >
-      {/* Ambient background glow */}
       <div
         className="pointer-events-none absolute top-1/4 -left-40 w-[500px] h-[500px] rounded-full opacity-[0.04]"
         style={{
@@ -94,18 +95,18 @@ export default function Experience() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: false }}
           transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-          className="mb-20 lg:mb-28"
+          className="mb-16 lg:mb-20"
         >
           <span className="label text-[#00e5ff] block mb-5">Career</span>
           <h2 className="heading-xl text-white leading-none">
-            EXPERIENCE<br />
-            <span className="text-gray-700">&amp; WORK</span>
+            PROFESSIONAL
+            <br />
+            <span className="text-gray-700">EXPERIENCE</span>
           </h2>
         </motion.div>
 
         {/* Timeline */}
         <div className="relative">
-          {/* Animated gradient timeline line */}
           <motion.div
             variants={lineVariants}
             initial="hidden"
@@ -118,148 +119,134 @@ export default function Experience() {
           />
 
           <div className="flex flex-col gap-12 lg:gap-16">
-            {EXPERIENCES.map((exp, i) => {
-              const Icon = ROLE_ICONS[exp.role] || Briefcase
-
-              return (
+            {EXPERIENCES.map((exp, i) => (
+              <motion.div
+                key={i}
+                custom={i}
+                variants={cardVariants}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: false, margin: '-50px' }}
+                className="relative pl-14 md:pl-20"
+              >
+                {/* Timeline dot */}
                 <motion.div
-                  key={i}
                   custom={i}
-                  variants={cardVariants}
+                  variants={dotVariants}
                   initial="hidden"
                   whileInView="visible"
-                  viewport={{ once: false, margin: '-50px' }}
-                  className="relative pl-14 md:pl-20"
+                  viewport={{ once: false }}
+                  className="absolute left-0 top-8 md:top-10 z-10"
                 >
-                  {/* Timeline dot */}
-                  <motion.div
-                    custom={i}
-                    variants={dotVariants}
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: false }}
-                    className="absolute left-0 top-8 md:top-10 z-10"
-                  >
-                    {/* Pulse ring for active */}
-                    {exp.status === 'active' && (
-                      <div
-                        className="absolute inset-0 -m-2 rounded-full animate-pulse-ring"
-                        style={{
-                          background: `${exp.color}30`,
-                          border: `1px solid ${exp.color}50`,
-                        }}
-                      />
-                    )}
-                    {/* Dot with icon */}
+                  {exp.status === 'active' && (
                     <div
-                      className="relative w-[30px] h-[30px] md:w-[38px] md:h-[38px] rounded-full flex items-center justify-center"
+                      className="absolute inset-0 -m-2 rounded-full animate-pulse-ring"
                       style={{
-                        background: `${exp.color}20`,
-                        border: `2px solid ${exp.color}`,
-                        boxShadow: `0 0 20px ${exp.color}40, 0 0 40px ${exp.color}15`,
-                      }}
-                    >
-                      <Icon
-                        size={14}
-                        className="md:w-[18px] md:h-[18px]"
-                        style={{ color: exp.color }}
-                      />
-                    </div>
-                  </motion.div>
-
-                  {/* Glassmorphism Card */}
-                  <div
-                    className="glass-card p-6 md:p-8 lg:p-10 relative group transition-all duration-500 hover:bg-white/[0.06] hover:border-white/[0.12]"
-                    style={{
-                      borderLeft: `3px solid ${exp.color}`,
-                    }}
-                  >
-                    {/* Subtle card glow on hover */}
-                    <div
-                      className="pointer-events-none absolute inset-0 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700"
-                      style={{
-                        background: `radial-gradient(ellipse at top left, ${exp.color}08, transparent 60%)`,
+                        background: `${exp.color}30`,
+                        border: `1px solid ${exp.color}50`,
                       }}
                     />
-
-                    <div className="relative z-[1]">
-                      {/* Year + Status */}
-                      <div className="flex items-center gap-3 mb-4 flex-wrap">
-                        <span
-                          className="label tracking-wider text-xs"
-                          style={{ color: exp.color }}
-                        >
-                          {exp.year}
-                        </span>
-                        {exp.status === 'active' && (
-                          <span
-                            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[0.6rem] font-bold tracking-widest uppercase"
-                            style={{
-                              background: 'rgba(16, 185, 129, 0.1)',
-                              border: '1px solid rgba(16, 185, 129, 0.3)',
-                              color: '#10b981',
-                              boxShadow: '0 0 12px rgba(16, 185, 129, 0.15)',
-                            }}
-                          >
-                            <span className="w-1.5 h-1.5 rounded-full bg-[#10b981] animate-pulse" />
-                            CURRENT
-                          </span>
-                        )}
-                      </div>
-
-                      {/* Role */}
-                      <h3 className="heading-md text-white mb-1 flex items-center gap-3">
-                        {exp.role}
-                      </h3>
-
-                      {/* Company */}
-                      <p
-                        className="text-lg font-semibold mb-5 flex items-center gap-2"
-                        style={{ color: exp.color }}
-                      >
-                        @ {exp.company}
-                      </p>
-
-                      {/* Description */}
-                      <p className="body-lg text-gray-400 max-w-2xl mb-6 leading-relaxed">
-                        {exp.desc}
-                      </p>
-
-                      {/* Tags */}
-                      <div className="flex flex-wrap gap-2">
-                        {exp.tags.map((tag) => (
-                          <span
-                            key={tag}
-                            className="px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wide transition-all duration-300 cursor-default"
-                            style={{
-                              background: `${exp.color}08`,
-                              border: `1px solid ${exp.color}30`,
-                              color: `${exp.color}cc`,
-                            }}
-                            onMouseEnter={(e) => {
-                              const el = e.currentTarget
-                              el.style.background = `${exp.color}18`
-                              el.style.borderColor = `${exp.color}60`
-                              el.style.boxShadow = `0 0 12px ${exp.color}20`
-                              el.style.color = exp.color
-                            }}
-                            onMouseLeave={(e) => {
-                              const el = e.currentTarget
-                              el.style.background = `${exp.color}08`
-                              el.style.borderColor = `${exp.color}30`
-                              el.style.boxShadow = 'none'
-                              el.style.color = `${exp.color}cc`
-                            }}
-                          >
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
+                  )}
+                  <div
+                    className="relative w-[30px] h-[30px] md:w-[38px] md:h-[38px] rounded-full flex items-center justify-center"
+                    style={{
+                      background: `${exp.color}20`,
+                      border: `2px solid ${exp.color}`,
+                      boxShadow: `0 0 20px ${exp.color}40, 0 0 40px ${exp.color}15`,
+                    }}
+                  >
+                    <Briefcase
+                      size={14}
+                      className="md:w-[18px] md:h-[18px]"
+                      style={{ color: exp.color }}
+                    />
                   </div>
                 </motion.div>
-              )
-            })}
+
+                {/* Glassmorphism Card */}
+                <div
+                  className="glass-card p-6 md:p-8 lg:p-10 relative group transition-all duration-500 hover:bg-white/[0.06] hover:border-white/[0.12]"
+                  style={{
+                    borderLeft: `3px solid ${exp.color}`,
+                  }}
+                >
+                  <div
+                    className="pointer-events-none absolute inset-0 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700"
+                    style={{
+                      background: `radial-gradient(ellipse at top left, ${exp.color}08, transparent 60%)`,
+                    }}
+                  />
+
+                  <div className="relative z-[1]">
+                    {/* Duration + Status */}
+                    <div className="flex items-center gap-3 mb-4 flex-wrap">
+                      <span
+                        className="label tracking-wider text-xs"
+                        style={{ color: exp.color }}
+                      >
+                        {exp.duration}
+                      </span>
+                      <span
+                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[0.6rem] font-bold tracking-widest uppercase"
+                        style={{
+                          background: 'rgba(16, 185, 129, 0.1)',
+                          border: '1px solid rgba(16, 185, 129, 0.3)',
+                          color: '#10b981',
+                          boxShadow: '0 0 12px rgba(16, 185, 129, 0.15)',
+                        }}
+                      >
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#10b981] animate-pulse" />
+                        US ACCOUNTING OPERATIONS
+                      </span>
+                    </div>
+
+                    {/* Role */}
+                    <h3 className="heading-md text-white mb-1">{exp.role}</h3>
+
+                    {/* Company */}
+                    <p
+                      className="text-lg font-semibold mb-6 flex items-center gap-2"
+                      style={{ color: exp.color }}
+                    >
+                      @ {exp.company}
+                    </p>
+
+                    {/* Responsibilities */}
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-7">
+                      {exp.responsibilities.map((point, idx) => (
+                        <div
+                          key={idx}
+                          className="flex items-start gap-2.5 text-sm text-gray-300 leading-relaxed"
+                        >
+                          <CheckCircle2
+                            size={16}
+                            className="shrink-0 mt-0.5 text-[#00e5ff]"
+                          />
+                          <span>{point}</span>
+                        </div>
+                      ))}
+                    </div>
+
+                    {/* Tags */}
+                    <div className="flex flex-wrap gap-2">
+                      {exp.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wide transition-all duration-300 cursor-default"
+                          style={{
+                            background: `${exp.color}08`,
+                            border: `1px solid ${exp.color}30`,
+                            color: `${exp.color}cc`,
+                          }}
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
+            ))}
           </div>
         </div>
       </div>

@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { AnimatePresence } from "framer-motion";
 import SmoothScroll from "@/components/ui/SmoothScroll";
-import CustomCursor from "@/components/ui/CustomCursor";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -12,40 +11,54 @@ const inter = Inter({
   display: "swap",
 });
 
+const jakarta = Plus_Jakarta_Sans({
+  variable: "--font-jakarta",
+  subsets: ["latin"],
+  weight: ["500", "600", "700", "800"],
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-mono",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+});
+
 const BASE_URL = "https://ommee.in";
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
   title: {
-    default: "Om Prakash Kumar — UI/UX Designer & Python Developer",
+    default:
+      "Om Prakash Kumar — US Accounting Professional | AP, AR & Billing Operations",
     template: "%s | Om Prakash Kumar",
   },
   description:
-    "Om Prakash Kumar — Frontend UI/UX Designer, Python developer, and technical writer. Skilled in React, Next.js, Framer Motion, Python automation, REST APIs, and data processing.",
+    "US Accounting and Finance Operations professional with approximately 2 years of experience in US accounting workflows at SunTec Web Services. Hands-on exposure to Accounts Payable (AP), Accounts Receivable (AR), billing, invoice processing, BILL.com, and RetailBackbone.",
   keywords: [
     "Om Prakash Kumar",
-    "Python Developer",
-    "Technical Writer",
-    "GeeksforGeeks",
-    "SuntecIndia",
-    "Process Associate",
-    "Data Processing",
-    "Pandas",
-    "NumPy",
-    "API Integration",
-    "HTML CSS",
-    "Web Development",
-    "Tailwind CSS",
-    "Bootstrap",
-    "Bill.com",
-    "React",
-    "Next.js",
-    "Automation",
+    "US Accounting Professional",
+    "US Accounts Payable Specialist",
+    "US Accounts Receivable Specialist",
+    "US Accountant",
+    "Accounting Associate",
+    "AP Analyst",
+    "AR Analyst",
+    "Billing Specialist",
+    "Bookkeeper",
+    "O2C Associate",
+    "P2P Associate",
+    "Finance Operations Associate",
+    "BILL.com",
+    "RetailBackbone",
+    "SunTec Web Services",
     "Invoice Processing",
-    "om-prakash16",
-    "portfolio",
+    "Bank Reconciliation",
+    "Vendor Reconciliation",
+    "QuickBooks Online",
   ],
-  authors: [{ name: "Om Prakash Kumar", url: "https://github.com/om-prakash16" }],
+  authors: [{ name: "Om Prakash Kumar", url: "https://linkedin.com/in/om-prakash-kr/" }],
   creator: "Om Prakash Kumar",
   robots: {
     index: true,
@@ -54,29 +67,29 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    locale: "en_IN",
+    locale: "en_US",
     url: BASE_URL,
-    siteName: "Om Prakash Kumar Portfolio",
-    title: "Om Prakash Kumar — Python Developer & Technical Writer",
+    siteName: "Om Prakash Kumar — US Accounting Portfolio",
+    title:
+      "Om Prakash Kumar — US Accounting | Accounts Payable | Accounts Receivable | Billing Operations",
     description:
-      "Python developer, technical writer, and web developer. Skilled in Python, Pandas, REST APIs, HTML/CSS, Tailwind. Currently at SuntecIndia. Published at GeeksforGeeks.",
+      "US Accounting and Finance Operations professional with ~2 years of experience at SunTec Web Services. Experienced in AP/AR workflows, billing, invoice verification, BILL.com, and RetailBackbone.",
     images: [
       {
-        url: "/og-image.png",
+        url: "/img/om2.jpeg",
         width: 1200,
         height: 630,
-        alt: "Om Prakash Kumar Portfolio",
+        alt: "Om Prakash Kumar — US Accounting Professional",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    site: "@om_prakash_kr_",
-    creator: "@om_prakash_kr_",
-    title: "Om Prakash Kumar — Python Developer & Technical Writer",
+    title:
+      "Om Prakash Kumar — US Accounting | AP & AR | Billing Operations",
     description:
-      "Python developer, technical writer, web developer. Pandas | REST APIs | HTML/CSS | Bill.com | GeeksforGeeks.",
-    images: ["/og-image.png"],
+      "US Accounting & Finance Operations | Accounts Payable (AP) | Accounts Receivable (AR) | BILL.com | RetailBackbone | SunTec Web Services.",
+    images: ["/img/om2.jpeg"],
   },
   icons: {
     icon: "/favicon.ico",
@@ -93,10 +106,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        {/* Extra SEO: LinkedIn profile */}
         <link rel="me" href="https://linkedin.com/in/om-prakash-kr/" />
-        <link rel="me" href="https://github.com/om-prakash16" />
-        {/* Preconnect for performance */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <meta name="theme-color" content="#060611" />
         <meta name="color-scheme" content="dark" />
@@ -109,37 +119,39 @@ export default function RootLayout({
               "@type": "Person",
               name: "Om Prakash Kumar",
               url: BASE_URL,
-              sameAs: [
-                "https://linkedin.com/in/om-prakash-kr/",
-                "https://github.com/om-prakash16/",
-                "https://x.com/om_prakash_kr_",
-                "https://www.instagram.com/om_prakash__kr",
-                "https://www.threads.com/@om_prakash__kr",
-              ],
-              jobTitle: "Process Associate & Python Developer",
-              worksFor: { "@type": "Organization", name: "SuntecIndia" },
+              email: "mailto:prakash.om.global@gmail.com",
+              sameAs: ["https://linkedin.com/in/om-prakash-kr/"],
+              jobTitle: "Process Associate – US Accounting Operations",
+              worksFor: {
+                "@type": "Organization",
+                name: "SunTec Web Services",
+              },
               knowsAbout: [
-                "Python",
-                "Data Processing",
-                "Pandas",
-                "NumPy",
-                "REST APIs",
-                "HTML",
-                "CSS",
-                "Tailwind CSS",
-                "Technical Writing",
-                "Web Development",
+                "US Accounting",
+                "Accounts Payable (AP)",
+                "Accounts Receivable (AR)",
+                "Billing Operations",
+                "BILL.com",
+                "RetailBackbone",
+                "Invoice Processing",
+                "Vendor Reconciliation",
+                "Customer Account Reconciliation",
+                "Bank Reconciliation",
+                "Order-to-Cash (O2C)",
+                "Procure-to-Pay (P2P)",
+                "Finance Operations",
               ],
             }),
           }}
         />
       </head>
       <body
-        className={`${inter.variable} antialiased overflow-x-hidden`}
-        style={{ fontFamily: "var(--font-inter), system-ui, sans-serif", cursor: "none" }}
+        className={`${inter.variable} ${jakarta.variable} ${jetbrainsMono.variable} antialiased overflow-x-hidden`}
+        style={{
+          fontFamily: "var(--font-inter), system-ui, -apple-system, sans-serif",
+        }}
       >
         <div className="noise-overlay" />
-        <CustomCursor />
         <SmoothScroll>
           <AnimatePresence mode="wait">{children}</AnimatePresence>
         </SmoothScroll>
